@@ -5,8 +5,25 @@
 
 color topColor = color(229,243,255);   // azul claro
 color bottomColor = color(41,109,224); // azul oscuro
-color blancoB = color(255, 255, 255); //blanco base para el cuerpo
-
+color blancoB = color(255, 255, 255); //blanco base para el cuerpo,nubes y nieve
+color pataA = color (235, 235, 235); //gris de la pata trasera y muslo
+color agua = color (94, 115, 141); //color para los charcos de agua
+color tierra = color (79, 69, 62); //color de tierra
+color nieveG = color (199, 201, 214); //color de nieve a lo lejos
+color nieveM = color (247, 248, 255); // color de nieve en el medio
+color baseM= color (141,152,157);//color base de la montaña
+color baseS= color (242,247,250);// color del estomago
+color peloO = color (222, 222, 222); //color de los detalles en las orejas
+color pataI= color (151, 151, 151); //color de la pata frontera gris
+color sombraC= color (232, 232, 232);//sombra cara
+color cejas= color (232, 236, 241);//cejas
+color sombraNA= color (192, 194, 196);//sombra nariz y boca
+color iris= color (142,165,178);//iris del ojo
+color pupila= color (9, 10, 10);//colord e la pupila
+color nariz= color (29, 31, 33);// color de la nariz del oso
+color narizB= color (80, 114, 147); // color del brillo de la nariz
+color garraz= color (62, 44, 44);// color garras
+color lengua= color (255, 222, 222);// color de la lengua
 void setup() {
   size(600, 600);
   noLoop(); 
@@ -28,15 +45,12 @@ void draw() {
   }
   
 // tierra marron
-  fill(255, 0, 0);
-  stroke(79, 69, 62);
-  rect(11.0, 564.0, 40.0, 18.0);
-  fill(79, 69, 62);
-  rect(0.0, 280.0, 599.0, 319.0);
+  fill(tierra);
+  rect(0, 280.0, 600, 320.0);
   
  //charcos de agua
-  fill(94, 115, 141);
-  stroke(94, 115, 141);
+  fill(agua);
+  stroke(agua);
   ellipse(94.0, 339.0, 132.0, 70.0);
   ellipse(238.5, 386.5, 161.0, 79.0);
   ellipse(174.5, 466.5, 211.0, 95.0);
@@ -49,8 +63,8 @@ void draw() {
   ellipse(321.0, 549.5, 284.0, 99.0);
   
   //nubes
-  fill(252, 254, 255);
-  stroke(255, 255, 255);
+  fill(blancoB);
+  stroke(blancoB);
   ellipse(44.0, 43.5, 54.0, 45.0);
   ellipse(87.0, 52.5, 46.0, 31.0);
   ellipse(74.5, 35.5, 27.0, 27.0);
@@ -63,8 +77,8 @@ void draw() {
   ellipse(548.5, 175.5, 37.0, 21.0);
   
   //nieve gris (estan lejos)
-  fill(199, 201, 214);
-  stroke(199, 201, 214);
+  fill(nieveG);
+  stroke(nieveG);
   ellipse(49.0, 354.5, 54.0, 41.0);
   ellipse(26.5, 354.0, 19.0, 28.0);
   ellipse(538.5, 340.5, 61.0, 35.0);
@@ -72,8 +86,8 @@ void draw() {
   ellipse(26.0, 339.0, 42.0, 30.0);
   
   //nieve de la mitad
-  fill(247, 248, 255);
-  stroke(247, 248, 255);
+  fill(nieveM);
+  stroke(nieveM);
   ellipse(34.5, 470.5, 65.0, 41.0);
   ellipse(78.5, 475.5, 53.0, 25.0);
   ellipse(576.0, 476.0, 46.0, 26.0);
@@ -82,8 +96,8 @@ void draw() {
   ellipse(569.0, 436.5, 22.0, 13.0);
   
   //nieve inferior frontal
-  fill(255, 255, 255);
-  stroke(255, 255, 255);
+  fill(blancoB);
+  stroke(blancoB);
   ellipse(40.5, 572.5, 79.0, 53.0);
   ellipse(90.0, 583.0, 66.0, 32.0);
   ellipse(136.0, 587.5, 56.0, 23.0);
@@ -94,32 +108,35 @@ void draw() {
   ellipse(511.5, 538.0, 39.0, 26.0);
   
   //base montañas
-  fill (#a2a9b2);
-  stroke (#a2a9b2);
+  fill(baseM);
+  stroke(baseM);
   triangle(0, 280, 260, 280, 130, 160);
   triangle(400, 280, 600, 280, 500, 180);
   
   //picos helados montañas
-   fill (#FFFFFF);
-  stroke (#FFFFFF);
+   fill (blancoB);
+  stroke (blancoB);
   triangle(97, 190, 163, 190, 130, 160);
   triangle(480, 200, 520, 200, 500, 180);
   
   //pata trasera
-  fill(235, 235, 235);
-  stroke(235, 235, 235);
+  fill(pataA);
+  stroke(pataA);
   ellipse(437.0, 259.5, 74.0, 147.0);
   ellipse(446.5, 360.0, 47.0, 110.0);
   ellipse(453.5, 430.0, 69.0, 46.0);
   ellipse(463.5, 368.0, 35.0, 114.0);
+  ellipse(473.5, 327.0, 31.0, 110.0);
+  ellipse(435.5, 409.5, 19.0, 33.0);
+  
   
   //muslo trasero
-  fill(#EDEDED);
+  fill(pataA);
   ellipse(393.0, 182.5, 156.0, 259.0);
   
   //estomago
-  fill(#F7F9FA);
-  stroke(#F7F9FA);
+  fill(baseS);
+  stroke(baseS);
   ellipse(371.5, 204.0, 163.0, 298.0);
   
   //hombros y columna
@@ -129,8 +146,8 @@ void draw() {
   ellipse(304.0, 128.5, 212.0, 183.0);
   
   //pata izquierda frontal con sombra
-  fill(151, 151, 151);
-  stroke(151, 151, 151);
+  fill(pataI);
+  stroke(pataI);
   ellipse(211.0, 347.5, 88.0, 169.0);
   ellipse(227.0, 439.5, 78.0, 99.0);
   ellipse(233.0, 495.5, 100.0, 61.0);
@@ -156,8 +173,8 @@ void draw() {
   ellipse(409.5, 343.0, 41.0, 140.0);
   
   //sombra debajo de la cara
-  fill(232, 232, 232);
-  stroke(232, 232, 232);
+  fill(sombraC);
+  stroke(sombraC);
   ellipse(231.0, 220.5, 152.0, 153.0);
   ellipse(175.0, 215.0, 94.0, 100.0);
   ellipse(282.5, 216.5, 103.0, 115.0);
@@ -175,8 +192,8 @@ void draw() {
   ellipse(153.0, 138.0, 56.0, 48.0);
   
   //pelos grises de las orejas y almohadillas de las patas
-  fill(222, 222, 222);
-  stroke(222, 222, 222);
+  fill(peloO);
+  stroke(peloO);
   ellipse(271.0, 514.5, 28.0, 23.0);
   ellipse(293.5, 528.5, 31.0, 19.0);
   ellipse(325.5, 539.5, 35.0, 15.0);
@@ -190,15 +207,15 @@ void draw() {
   ellipse(300.5, 154.0, 17.0, 12.0);
   
   //cejas
-  fill(232, 236, 241);
-  stroke(232, 236, 241);
+  fill(cejas);
+  stroke(cejas);
   ellipse(191.0, 178.0, 24.0, 14.0);
   ellipse(270.5, 178.5, 19.0, 13.0);
   ellipse(273.0, 179.5, 24.0, 13.0);
   ellipse(235.5, 264.5, 29.0, 21.0);
   
   //sombra de naris y boca
-  fill(192, 194, 196);
+  fill (sombraNA);
   ellipse(221.5, 249.5, 37.0, 33.0);
   ellipse(250.5, 251.0, 37.0, 30.0);
   stroke(192, 194, 196);
@@ -206,14 +223,14 @@ void draw() {
   ellipse(230.5, 226.5, 23.0, 47.0);
   
   //iris de los ojos
-  fill(#8EA5B2);
+  fill(iris);
   stroke(37, 39, 41);
   ellipse(190.0, 198.5, 28.0, 19.0);
   ellipse(275.0, 202.0, 30.0, 18.0);
   
   //pupila de los ojos
-  fill(9, 10, 10);
-  stroke(9, 10, 10);
+  fill(pupila);
+  stroke(pupila);
   ellipse(191.0, 197.5, 22.0, 13.0);
   ellipse(288.0, 204.0, 0.0, 0.0);
   ellipse(275.5, 200.5, 21.0, 13.0);
@@ -237,8 +254,8 @@ void draw() {
   ellipse(290.0, 257.5, 22.0, 13.0);
   
   //detalles claros de la nariz
-  fill(232, 236, 241);
-  stroke(232, 236, 241);
+  fill(cejas);
+  stroke(cejas);
   ellipse(221.5, 249.0, 27.0, 26.0);
   ellipse(247.0, 244.0, 0.0, 0.0);
   ellipse(251.0, 250.0, 28.0, 22.0);
@@ -247,8 +264,8 @@ void draw() {
   ellipse(238.0, 274.5, 32.0, 13.0);
   
   //nariz
-  fill(29, 31, 33);
-  stroke(29, 31, 33);
+  fill(nariz);
+  stroke(nariz);
   ellipse(236.5, 252.5, 23.0, 23.0);
   ellipse(228.5, 252.5, 17.0, 21.0);
   ellipse(256.0, 263.0, 0.0, 0.0);
@@ -257,19 +274,13 @@ void draw() {
   ellipse(235.5, 250.0, 41.0, 24.0);
   
   //brillo de la nariz
-  fill(80, 114, 147);
-  stroke(80, 114, 147);
+  fill(narizB);
+  stroke(narizB);
   ellipse(236.0, 250.5, 32.0, 3.0);
   
-  //engrosamiento final de la pata trasera
-  fill(235, 235, 235);
-  stroke(235, 235, 235);
-  ellipse(473.5, 327.0, 31.0, 110.0);
-  ellipse(435.5, 409.5, 19.0, 33.0);
-  
   //garras
-  fill(62, 44, 44);
-  stroke(62, 44, 44);
+  fill(garraz);
+  stroke(garraz);
   ellipse(196.5, 505.5, 5.0, 15.0);
   ellipse(215.5, 516.0, 5.0, 20.0);
   ellipse(235.5, 519.5, 3.0, 15.0);
@@ -284,7 +295,7 @@ void draw() {
   ellipse(477.0, 450.5, 6.0, 17.0);
   
   //lengua
-  fill(255, 222, 222);
-  stroke(255, 222, 222);
+  fill(lengua);
+  stroke(lengua);
   ellipse(235.5, 270.0, 27.0, 10.0);
 }
